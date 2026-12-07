@@ -1,0 +1,29 @@
+{
+  "id": "generic-mtk",
+  "name": "Generic MediaTek (Android 5-8, A-only)",
+  "match": {},
+  "soc": "mtk",
+  "android": "5-8",
+  "bcb": {
+    "partition": "para",
+    "offset": 0,
+    "clear_size": 1024,
+    "size": 524288,
+    "notes": "Most MTK devices. Some use 'misc' or a non-zero BCB offset; confirm with partition_scan.py + a para dump."
+  },
+  "recovery": {
+    "partition": "recovery",
+    "patch_source": "boot",
+    "boot_partition": "boot",
+    "expected_size": 0,
+    "expected_sha1": "",
+    "notes": "Fill expected_size/expected_sha1 from expected_sha1.py after extracting the OTA, otherwise the flash gate cannot verify."
+  },
+  "flash": {
+    "enter_bootloader": ["adb", "reboot", "bootloader"],
+    "enter_recovery": ["fastboot", "oem", "reboot-recovery"],
+    "avoid": ["adb reboot recovery"],
+    "notes": "Some devices use 'fastboot reboot recovery' or a hardware key combo instead. Test without flashing first."
+  },
+  "notes": "Template. Copy it, set match.* and expected_* for your model."
+}

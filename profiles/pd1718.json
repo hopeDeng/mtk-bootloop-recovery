@@ -1,0 +1,33 @@
+{
+  "id": "pd1718",
+  "name": "vivo Y75a (PD1718)",
+  "match": {
+    "ro.product.device": "PD1718",
+    "ro.board.platform": "mt6763"
+  },
+  "soc": "mt6763",
+  "android": "7.1.1",
+  "bcb": {
+    "partition": "para",
+    "offset": 0,
+    "clear_size": 1024,
+    "size": 524288,
+    "notes": "MTK para at sector 67648; only the first 0x400 bytes hold the BCB. ENV lives further in (0x20000/0x40000) and is preserved."
+  },
+  "recovery": {
+    "partition": "recovery",
+    "patch_source": "boot",
+    "boot_partition": "boot",
+    "expected_size": 22047632,
+    "expected_sha1": "a5980ff9d437178c4acf8ce00b8760074bc8ac88",
+    "boot_sha1": "928b3bd86fbbac62fc5da75d0113ac8a56f5386b",
+    "notes": "Verified on build PD1718_A_1.13.3 / 1690510323. Recovery is boot.img + IMGDIFF2 patch."
+  },
+  "flash": {
+    "enter_bootloader": ["adb", "reboot", "bootloader"],
+    "enter_recovery": ["fastboot", "oem", "reboot-recovery"],
+    "avoid": ["adb reboot recovery"],
+    "notes": "fastboot oem reboot-recovery is the only reliable entry; adb reboot recovery hangs ~2 min then watchdog-resets."
+  },
+  "notes": "Case study: references/06-case-pd1718.md"
+}
